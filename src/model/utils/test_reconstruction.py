@@ -12,7 +12,7 @@ sys.path.extend([MODEL_DIR, SRC_DIR])
 # ----------------
 from dataset.dataset import MinecraftSparseDataset, sparse_collate_fn
 from model.vae_model import Minecraft3DVAE
-from generate_diffusion import array_to_litematic, load_reverse_mapping
+from utils.core_utils import array_to_litematic, load_reverse_mapping
 
 # --- Config ---
 WEIGHT_PATH = "weights/vae_best_recon.pth" # USING EPOCH 243 (The Goldilocks VAE)

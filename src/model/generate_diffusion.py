@@ -18,8 +18,8 @@ from sentence_transformers import SentenceTransformer
 from model.vae_model import Minecraft3DVAE
 from model.diffusion_model import LatentDenoiser
 import config
-from core_utils import run_hacker_cleanup, load_reverse_mapping, array_to_litematic
-from diffusion_math import generate_latent
+from utils.core_utils import run_hacker_cleanup, load_reverse_mapping, array_to_litematic
+from utils.diffusion_math import generate_latent
 
 def main():
     print("Loading block dictionary...")

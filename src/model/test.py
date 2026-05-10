@@ -14,7 +14,7 @@ sys.path.extend([SCRIPT_DIR, MODEL_DIR, SRC_DIR])
 
 from model.vae_model import Minecraft3DVAE
 import config
-from core_utils import load_reverse_mapping, array_to_litematic
+from utils.core_utils import load_reverse_mapping, array_to_litematic
 
 def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
