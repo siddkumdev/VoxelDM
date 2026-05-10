@@ -1,0 +1,12 @@
+{
+    "title": "Medium Sized Modern House",
+    "url": "https://www.planetminecraft.com/project/medium-sized-modern-house-6464501/",
+    "pmc_tags": [
+        "house",
+        "modern",
+        "houses",
+        "modernhouse",
+        "other"
+    ],
+    "description": "Looking for a house that stands out without being so big you can get lost in it? This modern-style home is perfect for you. Whether you're looking for a starter home in your new survival world, or adding houses to your city, this house will make a great addition to your game.\nThis is a .schem file which requires world edit to paste into your world.\nOnce downloaded, import this build into your world by...\n1. Opening your .minecraft folder and find the instance with world edit.\n2. Find your schematics folder by going to\nconfig --> worldedit --> schematics\n3. Drag the .schem file into your schematics folder\n4. Launch the game, then once in your world load the build to clipboard with the command:\n//schematic load medium-modern1-0\n5. Find the spot you would like to place the house and paste with:\n//paste\n(if you don't like the orientation of the house do //undo then //rotate90 then //paste again until you find what's right for you :)"
+}

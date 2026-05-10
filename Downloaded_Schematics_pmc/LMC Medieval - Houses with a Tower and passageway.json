@@ -1,0 +1,15 @@
+{
+    "title": "LMC Medieval - Houses with a Tower and passageway",
+    "url": "https://www.planetminecraft.com/project/lmc-medieval-town-houses-with-a-tower-and-passageway/",
+    "pmc_tags": [
+        "medieval",
+        "land structure",
+        "house",
+        "tower",
+        "houses",
+        "lmc",
+        "cathm",
+        "meelobee"
+    ],
+    "description": "Medieval Village - Houses with a Tower and Gate\nDesigned to sit next to a path, with a small raised alley on the backsie (See last screenshots to see how it looks in our world.)\nAll buildings have full interiors (interior screenshots are a bit dark due to shader that's being used... sorry!)\nBuild by\nCathM\non the\nLMC\nServer.\nPlease let us know in the comments what you think and if we should add more of our builds!\n============================================================================================\nThe provided file is a a structure file. How to use:\nDownload file\nCopy downloaded file to: yourworld\\generated\\minecraft\\structures\nStart Minecraft and load your world\nUse a structure block (\n/give @p minecraft:structure_block )\nto import the structure into your world"
+}

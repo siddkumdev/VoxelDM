@@ -1,0 +1,23 @@
+{
+    "title": "Modern city house with apartements & boutique (schematic download)",
+    "url": "https://www.planetminecraft.com/project/modern-city-house-with-boutique/",
+    "pmc_tags": [
+        "3d art",
+        "building",
+        "architecture",
+        "house",
+        "steampunk",
+        "industrial",
+        "town",
+        "download",
+        "houses",
+        "schematic",
+        "german",
+        "citybuild",
+        "heads",
+        "spigot",
+        "schem",
+        "citty"
+    ],
+    "description": "On our old 1.12.2 server I selected this townhouse and added it to the new citymap on our new 1.20.1 server.\nIn the previous version I had built it only in white wool...\nNow I made everything a little nicer designed and completely equipped with new interior.\nMany player heads used.\nThere is also a cellar with four areas.\nThe townhouse is well suited for rollplay as well as hide & seek.\nIn the boutique I use on our server the \"\nSecurity Camera Plugin - CCTV\n\"\nA very nice free server - plugin.\nEverything is complete with interiors, just as we had designed it for our story of our role-play on the server.\n-------------------------------------------------------------------------\n*** free of use with credit ***\nYou can use this map private for what you want, but please only with mention of me the creator.\nUnless you use it commercially. Then you should contact me to pay me a fee.\n(banners, armor-stands and other blocks like heads may not copy over with other versions)\nSo have fun,\nAndreas Preuß (TAP2010)\nGlory to Ukraine and capitulation for Russia !\nHave fun\n---------------------------------------------------------------------------------------------------------------------------------------------------\nYou don't know how to add schematic files to your world?\nNo problem:\nYou need worldedit on your server as a plugin or in your Minecraft Client as a mod.\nCopy the schematics file into your worldedit schematics folder.\nEnter in the cosole:\n# list your schematics files\n/schematic list\n# load schematics file\n/schematic load <your-desired-schematics-name>\n# paste schematic into your world\n//paste\nother suitable commamds:\n//undo\n# this you can do before paste rotate schematic with X Y Z\n//rotate 90 0 0\n# or mirror\n//flip"
+}

@@ -1,0 +1,23 @@
+{
+    "title": "Cool modern mansion[download][Update: 091622]",
+    "url": "https://www.planetminecraft.com/project/cool-modern-mansion-5628785/",
+    "pmc_tags": [
+        "land structure",
+        "architecture",
+        "house",
+        "modern",
+        "mansion",
+        "realistic",
+        "landscape",
+        "contemporary",
+        "pool",
+        "villa",
+        "stylish",
+        "modernhouse",
+        "large",
+        "landstructure",
+        "luxurious",
+        "interiordesign"
+    ],
+    "description": "We've created a chic, modern mansion with dark tones for this build.\nThe version is 1.18.1.\nWe've included all the amenities and facilities you'd expect in a real modern mansion.\nWe've used only resource packs that add texture and specularity to vanilla, such as AVPBR, and avoided decorations using techniques like player heads or item frame erasing.\nIf you'd like to use this map in your own videos or artwork, please credit us and use it responsibly. If you like the build, please consider giving it a Diamond or Favorite.\nHere's the link to download the save files for the Bedrock Edition. The file format is mcworld, packed in a zip file\n:\nhttps://www.mediafire.com/file/qf1prc102rxxl5q/cmodern_pmc_be_220916.zip/file\nPlease note that since the game was created in Java Edition, some blocks and entities may not behave as intended by the creator.\nThe distributed worlds execute the following commands.\nIf you want to modify them, please change the following items accordingly.\n/gamerule doWeatherCycle false\n/gamerule randomTickSpeed 0\n/gamerule doDaylightCycle false\n/gamerule doMobSpawning false\n/gamerule doMobLoot false\n/gamerule doFireTick false\n/gamerule mobGriefing false"
+}

@@ -1,0 +1,13 @@
+{
+    "title": "LMC Medieval - Houses with a Crane",
+    "url": "https://www.planetminecraft.com/project/lmc-medieval-house-s-with-a-crane/",
+    "pmc_tags": [
+        "medieval",
+        "land structure",
+        "house",
+        "lmc",
+        "cathm",
+        "meelobee"
+    ],
+    "description": "Medieval Houses with a Crane\nDesigned to have a path connected to 1st floor on the right side (See last screenshot how it sits in our world.)\n2nd house on the left side\nNo interiors :(\nBuild by\nMeelobee\non the\nLMC\nServer.\nPlease let us know in the comments what you think and if we should add more of our builds!\n============================================================================================\nThe provided file is a a structure file. How to use:\nDownload file\nCopy downloaded file to: yourworld\\generated\\minecraft\\structures\nStart Minecraft and load your world\nUse a structure block (\n/give @p minecraft:structure_block )\nto import the structure into your world"
+}

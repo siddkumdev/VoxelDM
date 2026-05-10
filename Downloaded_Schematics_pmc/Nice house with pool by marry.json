@@ -1,0 +1,15 @@
+{
+    "title": "Nice house with pool by marry",
+    "url": "https://www.planetminecraft.com/project/nice-house-with-pool-by-marry/",
+    "pmc_tags": [
+        "land structure",
+        "building",
+        "house",
+        "little",
+        "schematic",
+        "worldedit",
+        "115update",
+        "avaloncs"
+    ],
+    "description": "Minecraft nice house with pool schematic\nbuided for Avaloncs.group\nRequirements:\nWorldEdit 7.0.1\nPaperSpigot version: 1.15.2+\nINSTALL:\n1. Download nicehousepoolmarry.schem\n2. Copy the nicehousepoolmarry.schem file to WorldEdit schematic folder ( plugins/WorldEdit/schematics/ )\n3. Load schematic\n//schematic load nicehousepoolmarry\n4. Paste schematic\n//paste"
+}

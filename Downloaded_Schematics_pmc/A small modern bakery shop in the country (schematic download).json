@@ -1,0 +1,15 @@
+{
+    "title": "A small modern bakery shop in the country (schematic download)",
+    "url": "https://www.planetminecraft.com/project/small-country-bakery-schematic-download/",
+    "pmc_tags": [
+        "land structure",
+        "3d art",
+        "house",
+        "schematic",
+        "construction",
+        "bakery",
+        "schem",
+        "citty"
+    ],
+    "description": "A small country bakery shop from our citty server with a small parking lot in front.\n-------------------------------------------------------------------------\n*** free of use with credit ***\nYou can use this map for anything, but please only with mention of me the creator.\n(banners, and other blocks like heads may not copy over with other versions)\nSo have fun,\nAndreas Preuß (TAP2010)\nHave Fun\n---------------------------------------------------------------------------------------------------------------------------------------------------\nYou don't know how to add schematic files to your world?\nNo problem:\nYou need worldedit on your server as a plugin or in your Minecraft Client as a mod.\nCopy the schematics file into your worldedit schematics folder.\nEnter in the cosole:\n# list your schematics files\n/schematic list\n# load schematics file\n/schematic load <your-desired-schematics-name>\n# paste schematic into your world\n//paste\nother suitable commamds:\n//undo\n# this you can do before paste rotate schematic with X Y Z\n//rotate 90 0 0\n# or mirror\n//flip"
+}

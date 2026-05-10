@@ -1,0 +1,13 @@
+{
+    "title": "Etagen, a modern small apartment complex",
+    "url": "https://www.planetminecraft.com/project/etagen-a-modern-small-apartment-complex-1-16/",
+    "pmc_tags": [
+        "land structure",
+        "complex",
+        "house",
+        "modern",
+        "vanilla",
+        "apartment"
+    ],
+    "description": "This structure features 3 apartments on 2 levels and one underground area. Parking space is available, with automatic gates and timed doors. Fully decorated. Compatible with vanilla Minecraft 1.16 and newer.\nNote\n: The schematic contains entity data (paintings and an armor stand). In Worldedit, remember to use the -e parameter when pasting.\nThe flat 3D glamour shot was created with the Ortho Shaderpack by Xor (\nhttps://github.com/XorDev/Ortho-Shaderpack\n)\nFeel free to use or modify the building to your liking, in your local or server projects, as long as you let me know. I'm always curious!"
+}

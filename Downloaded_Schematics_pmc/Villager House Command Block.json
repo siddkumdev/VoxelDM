@@ -1,0 +1,16 @@
+{
+    "title": "Villager House Command Block",
+    "url": "https://www.planetminecraft.com/project/villager-house-command-block/",
+    "pmc_tags": [
+        "map",
+        "house",
+        "command",
+        "hard",
+        "villager",
+        "commands",
+        "logic",
+        "commandblocks",
+        "other"
+    ],
+    "description": "Use the readme.txt file to use it, it builds a simple villager house with command blocks. This house is automaticly built using command blocks, DO NOT TURN DIRECTION IN STRUCTURE BLOCK, house will break."
+}

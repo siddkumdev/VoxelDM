@@ -1,0 +1,12 @@
+{
+    "title": "Banana Split House - Incomplete",
+    "url": "https://www.planetminecraft.com/project/banana-split-house-incomplete/",
+    "pmc_tags": [
+        "land structure",
+        "house",
+        "python",
+        "3dmodel",
+        "bananasplit"
+    ],
+    "description": "Hey, everybody! It's Jaywright, and today, as resultant from a conversation on Breezy Bee's livestream, I decided to make a house out of a banana split. I downloaded a 3D model of one off of Sketchfab, then used the Raspberry Jam mod and a script by Martin O' Hallon to render it into Minecraft, where I began furnishing the insides. Said furnishing is incomplete, most notably in the \"banana closet\" in the back, but should support Minecraft survival well (once constructed).\nI may add a stable or a ranch in the future.\nS.D.G."
+}

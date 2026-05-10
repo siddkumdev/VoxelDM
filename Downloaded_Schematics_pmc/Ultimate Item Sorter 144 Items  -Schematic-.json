@@ -1,0 +1,23 @@
+{
+    "title": "Ultimate Item Sorter 144 Items  -Schematic-",
+    "url": "https://www.planetminecraft.com/project/ultimate-item-sorter-144-items-schematic/",
+    "pmc_tags": [
+        "minecart",
+        "complex",
+        "minecraft",
+        "building",
+        "house",
+        "redstone",
+        "structure",
+        "quick",
+        "sorting",
+        "auto",
+        "library",
+        "dome",
+        "easy",
+        "redstonedevice",
+        "enchantment",
+        "autosorter"
+    ],
+    "description": "This dome structure auto sorting system is ready to go just need to add the items you wish to sort of course. Easy as going upstairs to load your items into the one of eight chest and the rest of well auto sorted. Has enchanting library on the bottom floor and three other rooms you could use for your choice. Even has a living quarters on the third floor and room for other activities. Enjoy:)\nIf for some reason the Chest, hoppers, and or comparators don't spawn in just use the world edit tool to select the whole building. Then do the following commands in order. Then they should appear. doing the undo command will return them to their original position.\n//replace chest chest\n/undo\n//replace hopper hopper\n/undo\n//replace comparator comparator\n/undo"
+}

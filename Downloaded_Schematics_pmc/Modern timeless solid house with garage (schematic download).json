@@ -1,0 +1,13 @@
+{
+    "title": "Modern timeless solid house with garage (schematic download)",
+    "url": "https://www.planetminecraft.com/project/modern-timeless-solid-house-with-garage-schematic-download/",
+    "pmc_tags": [
+        "city",
+        "3d art",
+        "building",
+        "house",
+        "modern",
+        "schem"
+    ],
+    "description": "Here is a standard house with small garden & pool including interior etc.\nIn the garage an american gas guzzler car from Hummer.\nOne of the first builds on the new paper server some years ago.\nThis is what it looks like on our small city server.\nHave Fun.\n---------------------------------------------------------------------------------------------------------------------------------------------------\nYou don't know how to add schematic files to your world?\nNo problem:\nYou need worldedit on your server as a plugin or in your Minecraft Client as a mod.\nCopy the schematics file into your worldedit schematics folder.\nEnter in the cosole:\n# list your schematics files\n/schematic list\n# load schematics file\n/schematic load <your-desired-schematics-name>\n# paste schematic into your world\n//paste\nother suitable commamds:\n//undo\n# this you can do before paste rotate schematic with X Y Z\n//rotate 90 0 0"
+}

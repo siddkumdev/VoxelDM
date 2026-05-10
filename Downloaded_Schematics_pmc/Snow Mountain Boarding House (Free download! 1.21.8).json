@@ -1,0 +1,17 @@
+{
+    "title": "Snow Mountain Boarding House (Free download! 1.21.8)",
+    "url": "https://www.planetminecraft.com/project/snow-mountain-boarding-house/",
+    "pmc_tags": [
+        "medieval",
+        "land structure",
+        "house",
+        "furnished",
+        "medievalhouse",
+        "rooms",
+        "alpine",
+        "lizzieborden",
+        "boardinghouse",
+        "alpinehouse"
+    ],
+    "description": "The Snow Mountain Boarding House provides a clean and cozy place for visitors bed down for a night or for use as a temporary home base until you're ready to strike out on your own. The place is run by Lizzie (yep, Lizzie's Boardin' House) and features 5 two room suites, a dining room, and a kitchen.\nEach room is decorated slightly different but always has a crafting table and lots of storage, including a place to hang your clothes!\nThis map was built in survival 1.21.8\nInstallation\nThis map was built on our current\njava 1.21.8\nsurvival server using the latest version of Worldedit but it should work with any equivalent plugin. To install and use it in your world, Copy the downloaded .schem file to the normal directory for schematics according to the instructions for the plugin that you use.\nFor Worldedit on your own server:\n1. copy the downloaded file to the \"plugins/worledit/schematics folder\" of your world's save folder.\n2. in your client, log into the world to which you copied the .schem file in the step above.\n3. stand in the center of the south side of a 21 by 24 block area want you want the model installed.\n4. type \"//schem load bldg-snowmtn-boardinghouse-21nsx24ewx23h \" and press enter.\nThis model can be rotated to any orientation!\n5. Type \"//paste -e\". If you want the snowy taiga biome as well, type \"//paste -eb\"\nEverything should be installed at this point. if you want to change the orientation, type //undo before you enter any other commands...\nCheck out the rest of our Snow Mountain Spawn Series!\nThe Snow Mountain Spawn Series!\n1.\nSnow Mountain Boarding House\n2.\nSnow Mountain House #1\n3.\nSnow Mountain House #2\n4.\nSnow Mountain House of Cartography\n5.\nSnow Mountain Clock Tower\n6.\nSnow Mountain North Gate Towers\n7.\nSnow Mountain South Gate Towers\n8.\nSnow Mountain Public House"
+}

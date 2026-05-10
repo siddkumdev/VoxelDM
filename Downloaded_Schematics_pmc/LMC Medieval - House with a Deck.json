@@ -1,0 +1,13 @@
+{
+    "title": "LMC Medieval - House with a Deck",
+    "url": "https://www.planetminecraft.com/project/lmc-medieval-village-house-with-a-deck/",
+    "pmc_tags": [
+        "medieval",
+        "land structure",
+        "house",
+        "lmc",
+        "cathm",
+        "meelobee"
+    ],
+    "description": "Medieval House with a Deck\nDesigned to sit on a small hill and to have a pathway in front and on the sides. (See last screenshots to see how it looks in our world.)\nNo interior :(\nBuild by\nMeelobee\non the\nLMC\nServer.\nPlease let us know in the comments what you think and if we should add more of our builds!\n============================================================================================\nThe provided file is a a structure file. How to use:\nDownload file\nCopy downloaded file to: yourworld\\generated\\minecraft\\structures\nStart Minecraft and load your world\nUse a structure block (\n/give @p minecraft:structure_block )\nto import the structure into your world"
+}

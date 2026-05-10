@@ -1,0 +1,13 @@
+{
+    "title": "LMC Medieval - House with Tower",
+    "url": "https://www.planetminecraft.com/project/lmc-medieval-town-house-with-tower/",
+    "pmc_tags": [
+        "medieval",
+        "land structure",
+        "house",
+        "lmc",
+        "cathm",
+        "meelobee"
+    ],
+    "description": "Medieval House with Tower\nbig house with a tower in front\nNo interior :(\nBuild by\nCathM\non the\nLMC\nServer.\nPlease let us know in the comments what you think and if we should add more of our builds!\n============================================================================================\nThe provided file is a a structure file. How to use:\nDownload file\nCopy downloaded file to: yourworld\\generated\\minecraft\\structures\nStart Minecraft and load your world\nUse a structure block (\n/give @p minecraft:structure_block )\nto import the structure into your world"
+}

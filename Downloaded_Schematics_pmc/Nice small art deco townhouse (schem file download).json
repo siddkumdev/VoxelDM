@@ -1,0 +1,14 @@
+{
+    "title": "Nice small art deco townhouse (schem file download)",
+    "url": "https://www.planetminecraft.com/project/nice-small-art-deco-townhouse-schem-file-download/",
+    "pmc_tags": [
+        "land structure",
+        "house",
+        "town",
+        "schematic",
+        "townhouse",
+        "artdeco",
+        "schem"
+    ],
+    "description": "Nice small art-deco house\nfor a new project, I updated this art-deco house from 1.12.2 to 1.19.2.\n-----------------------------------------------------------------------\nYou don't know how to add schematic files to your world?\nNo problem: You need worldedit on your server as a plugin or in your Minecraft Client\nas a mod.\nCopy the schematic file into your worldedit schematics folder.\nThen enter in the cosole to list your schematics files\n/schematic list\n# load schematic file\n/schematic load <your-desired-schematics-name>\n# paste schematic into your world\n//paste\nother suitable commamds:\n//undo\n# this you can do before paste rotate schematic with X Y Z\n//rotate 90 0 0"
+}

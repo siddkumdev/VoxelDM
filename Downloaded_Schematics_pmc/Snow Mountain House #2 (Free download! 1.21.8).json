@@ -1,0 +1,21 @@
+{
+    "title": "Snow Mountain House #2 (Free download! 1.21.8)",
+    "url": "https://www.planetminecraft.com/project/snow-mountain-house-2/",
+    "pmc_tags": [
+        "medieval",
+        "land structure",
+        "survival",
+        "house",
+        "schematic",
+        "medievalhouse",
+        "free",
+        "kitchen",
+        "freedownload",
+        "worldedit",
+        "jukebox",
+        "housemedieval",
+        "schematicdownload",
+        "freeschematic"
+    ],
+    "description": "A simple but cozy house. Built on our survival server in 1.21.8, the Main floor has a small kitchen, living room with working fireplace, and a jukebox.\nUpstairs is a small lounge area with fireplace and a separate bedroom. There is plenty of storage space for your treasures!\nInstallation\nThis map was built on our current survival server using the latest version of Worldedit but it should work with any equivalent plugin. To install and use it in your world, Copy the downloaded .schem file to the normal directory for schematics and paste it according to the instructions for the plugin that you use.\nFor Worldedit on your own server:\n1. copy the downloaded file to the \"plugins/worledit/schematics folder\" of your world's save folder.\n2. in your client, log into the world to which you copied the .schem file in the step above.\n3. stand in the center of the south side of a 16 by 13 block area want you want the model installed.\n4. type \"//schem load bldg-snowmtn-medhouse02-16nsx13ewx20h.schem\" and press enter.\nThis model can be rotated to any orientation!\n5. Type \"//paste -e\"\nEverything should be installed at this point. if you want to change the orientation, type //undo before you enter any other commands...\nCheck out the rest of the Snow Mountain Spawn Series!\nThe Snow Mountain Spawn Series!\n1.\nSnow Mountain Boarding House\n2.\nSnow Mountain House #1\n3.\nSnow Mountain House #2\n4.\nSnow Mountain House of Cartography\n5.\nSnow Mountain Clock Tower\n6.\nSnow Mountain North Gate Towers\n7.\nSnow Mountain South Gate Towers\n8.\nSnow Mountain Public House\nIf you like this model, please leave a diamond and/or a favorite. Also subscribe if you are feeling generous!"
+}

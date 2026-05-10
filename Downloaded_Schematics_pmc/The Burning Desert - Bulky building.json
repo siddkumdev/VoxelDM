@@ -1,0 +1,15 @@
+{
+    "title": "The Burning Desert - Bulky building",
+    "url": "https://www.planetminecraft.com/project/the-burning-desert-bulky-building/",
+    "pmc_tags": [
+        "land structure",
+        "house",
+        "fire",
+        "red",
+        "sandstone",
+        "black",
+        "concrete",
+        "brutalism"
+    ],
+    "description": "A rather spacious building in the colors of the Burning Desert, with a hint of brutalism. Furniture not included. Originally improvised on a survival server, and cleaned up.\nThe fire tick (gamerule doFireTick) needs to be disabled or the fire will go out.\nThe shader used in the pictures is SEUS Renewed.\nDownload includes a vanilla structure nbt and a litematica schematic."
+}

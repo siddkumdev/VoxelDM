@@ -1,0 +1,16 @@
+{
+    "title": "Rich house Bogat",
+    "url": "https://www.planetminecraft.com/project/rich-house-bogat/",
+    "pmc_tags": [
+        "land structure",
+        "building",
+        "house",
+        "home",
+        "schematic",
+        "worldedit",
+        "rich",
+        "115update",
+        "bogat"
+    ],
+    "description": "Minecraft nice house with pool schematic\nbuided for Avaloncs.group\nRequirements:\nWorldEdit 7.0.1\nPaperSpigot version: 1.15.2+\nINSTALL:\n1. Download Houserich.schem\n2. Copy the Houserich.schem file to WorldEdit schematic folder ( plugins/WorldEdit/schematics/ )\n3. Load schematic //schematic load Houserich\n4. Paste schematic //paste"
+}

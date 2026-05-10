@@ -1,0 +1,18 @@
+{
+    "title": "Autumnal Cottage Core House (Shell)",
+    "url": "https://www.planetminecraft.com/project/autumnal-cottage-core-house-shell/",
+    "pmc_tags": [
+        "land structure",
+        "house",
+        "home",
+        "schematic",
+        "java",
+        "autumn",
+        "comfy",
+        "mizunos16craft",
+        "cottagecore",
+        "cottagecoreaesthetic",
+        "createschematic"
+    ],
+    "description": "A cute deceptively big house, made with Fall Aesthetics, using a similar palette to my\nwindmill build.\nI will make more in the same palette so we can build a cute town together :)\nIt is empty so you can decorate freely inside.\nREQUIRES (not required but will look ugly without):\nMizuno 16 Craft Texture Pack\nMizuno 16 Craft CIT Pack\nFall leaves, Mizuno Addon\nGarden Breeze CIT\nMarcraft CIT\nDiagonal Fences\nRecommended:\nLighting Wand Mod\n:\nNot needed but the custom items do not emit lighting so string lights look weird at night, this mod applies invisible light blocks so you can make them appear as if they light\n.\nCreate Mod\n:\nIt is how I made the schematic, if you know how to implement the .nbt file without it you don't need it at all."
+}

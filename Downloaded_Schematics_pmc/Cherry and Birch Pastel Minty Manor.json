@@ -1,0 +1,16 @@
+{
+    "title": "Cherry and Birch Pastel Minty Manor",
+    "url": "https://www.planetminecraft.com/project/cherry-and-birch-pastel-minty-manor/",
+    "pmc_tags": [
+        "land structure",
+        "house",
+        "base",
+        "birch",
+        "cherry",
+        "pastel",
+        "warped",
+        "aestheticbuild",
+        "cottagecore"
+    ],
+    "description": "A spacious house made with warped slabs, cherry and birch woods, decorated with cherry leaves.\nIt is not furnished except for the entrance, lighting, and a fireplace.\nThis house has two floors and a big basement for your survival base needs.\nIt has a functional Redstone doorbell! Hit the button for a Ding-Dong.\nNo CIT packs, but I used the Diagonal Fences mod. Optifine or Continuity allows for the connected textures.\nI use a \"frankensteined\" resource pack with Stay True and Mizuno 16 Craft, as well as extra packs. My \"frankensteined\" pack uses mostly Stay True, with all wood except cherry using Mizuno's textures (as well as beds)\nMy recommendation is to use Mizuno's, but the cherry in that pack lacks the pink tint of vanilla. Otherwise, I recommend Stay True or Better Vanilla Building.\nExtra packs I used here recommend:\nO's Carved Woods\nand\nFramed Panes\nBushy Leaves or Better Leaves is also very nice to have\nIf you don't like the warped slab, you can replace it with world edit!\nAfter placing the structure where you want it (Be mindful of the basement, as it occupies around 6-8 blocks below grass), select the area and use:\n//replace warped_slab[​type=double] (block of your choice, for example white_concrete)\nThe same is true of the cherry. If you wanted, say, purpur brick roofing and details, you could:\n//replace cherry_planks purpur_blocks\n//replace cherry_stair ^purpur_stair (the ^ ensures it follow the same direction)\n//replace cherry_slab ^purpur_slab\n//replace stripped_cherry_wood ^purpur_pillar\netc.\nI hope you like this house.\nI included screenshots of the interior, and the exterior in different weathers/times."
+}

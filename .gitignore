@@ -1,0 +1,15 @@
+# Ignore everything inside the Data folder
+Data/*
+# EXCEPT for the .gitkeep file (which forces Git to track the folder itself)
+!Data/.gitkeep
+
+# Ignore everything inside the weights folder
+weights/*
+# EXCEPT for the .gitkeep file
+!weights/.gitkeep
+
+# Other massive files you definitely want to ignore:
+*.pt
+*.pth
+*.litematic
+__pycache__/
