@@ -7,24 +7,22 @@ from torch.amp import autocast
 import glob 
 import re   
 import csv  
+import sys
 from torch.utils.data import DataLoader, Subset
+
+# --- PATH FIX ---
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
+SRC_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
+sys.path.extend([SCRIPT_DIR, MODEL_DIR, SRC_DIR])
 
 # --- IMPORT THE SPARSE CLASSES ---
 from dataset.dataset import MinecraftSparseDataset, sparse_collate_fn
 from model.vae_model import Minecraft3DVAE
+import config
+from core_utils import load_reverse_mapping
 
 DEBUG_MODE = False  # Set to False when you want to train for real
-
-# ── Configuration ──────────────────────────────────────────────────────────────
-BATCH_SIZE       = 4   
-EPOCHS           = 300
-LEARNING_RATE    = 2e-4   
-KL_WEIGHT_MAX    = 0.0025 
-KL_WARMUP_EPOCHS = 10     
-START_EPOCH      = 0
-
-with open("Data/smart_tok2block.json", "r") as f:
-    NUM_CLASSES = len(json.load(f))
 
 def find_latest_checkpoint(weights_dir="weights"):
     if not os.path.exists(weights_dir):
@@ -48,7 +46,7 @@ def find_latest_checkpoint(weights_dir="weights"):
     return latest_ckpt, max_epoch
 
 def get_kl_weight(epoch: int) -> float:
-    return KL_WEIGHT_MAX * min(epoch / max(KL_WARMUP_EPOCHS, 1), 1.0)
+    return config.KL_WEIGHT_MAX * min(epoch / max(config.KL_WARMUP_EPOCHS, 1), 1.0)
 
 def vae_loss(recon_logits, target, mu, logvar, class_weights, kl_weight):
     # Loss is now executed within the autocast context
@@ -71,7 +69,9 @@ def main():
         return
     print(f"✅ Training on: {torch.cuda.get_device_name(0)}")
 
-    class_weights = torch.ones(NUM_CLASSES, dtype=torch.float32, device=device) 
+    _, num_classes = load_reverse_mapping(config.JSON_MAPPING)
+
+    class_weights = torch.ones(num_classes, dtype=torch.float32, device=device)
     
     print("Loading Sparse Dataset…")
     dataset = MinecraftSparseDataset(
@@ -86,7 +86,7 @@ def main():
 
     dataloader = DataLoader(
         dataset,
-        batch_size=BATCH_SIZE,
+        batch_size=config.VAE_BATCH_SIZE,
         shuffle=True,
         drop_last=True,
         num_workers=8, 
@@ -95,21 +95,21 @@ def main():
         collate_fn=sparse_collate_fn 
     )
 
-    print(f"Building Sparse VAE ({NUM_CLASSES} block classes)…")
+    print(f"Building Sparse VAE ({num_classes} block classes)…")
     model = Minecraft3DVAE(
-        num_classes=NUM_CLASSES,
-        embed_dim=64,   
-        latent_dim=1024, 
-        spatial_shape=(48, 48, 48),
+        num_classes=num_classes,
+        embed_dim=config.EMBED_DIM,
+        latent_dim=config.VAE_LATENT_DIM,
+        spatial_shape=config.SPATIAL_SHAPE,
     ).to(device)
 
 
     n_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
     print(f"   Parameters: {n_params:,}")
 
-    optimizer = optim.AdamW(model.parameters(), lr=LEARNING_RATE, weight_decay=1e-5)
+    optimizer = optim.AdamW(model.parameters(), lr=config.VAE_LEARNING_RATE, weight_decay=1e-5)
     scheduler = optim.lr_scheduler.CosineAnnealingLR(
-        optimizer, T_max=EPOCHS, eta_min=1e-6
+        optimizer, T_max=config.VAE_EPOCHS, eta_min=1e-6
     )
 
     log_file = "training_metrics.csv"
@@ -120,25 +120,25 @@ def main():
     best_recon_loss = float('inf')
 
     latest_ckpt, saved_epoch = find_latest_checkpoint()
-    global START_EPOCH
+    start_epoch = config.START_EPOCH
     if latest_ckpt:
         print(f"\n🔄 Found existing brain! Resuming from: {latest_ckpt}")
         checkpoint = torch.load(latest_ckpt, map_location=device, weights_only=False)
         model.load_state_dict(checkpoint["model_state"])
         optimizer.load_state_dict(checkpoint["optim_state"])
         
-        START_EPOCH = saved_epoch
+        start_epoch = saved_epoch
         
-        for _ in range(START_EPOCH):
+        for _ in range(start_epoch):
             scheduler.step()
             
-        print(f"▶️ Continuing training from Epoch {START_EPOCH + 1}...")
+        print(f"▶️ Continuing training from Epoch {start_epoch + 1}...")
     else:
         print("\n▶️ No checkpoints found. Starting training from scratch (Epoch 1)...")
 
-    print(f"\n🚀 Training for {EPOCHS} epochs — Full forward pass wrapped in BF16")
+    print(f"\n🚀 Training for {config.VAE_EPOCHS} epochs — Full forward pass wrapped in BF16")
     
-    for epoch in range(START_EPOCH, EPOCHS):
+    for epoch in range(start_epoch, config.VAE_EPOCHS):
         model.train()
         kl_weight    = get_kl_weight(epoch)
         running      = {"total": 0.0, "recon": 0.0, "kl": 0.0}
@@ -187,7 +187,7 @@ def main():
 
             if batch_idx % 100 == 0: 
                 print(
-                    f"Epoch [{epoch+1:>2}/{EPOCHS}] "
+                    f"Epoch [{epoch+1:>2}/{config.VAE_EPOCHS}] "
                     f"Batch [{batch_idx:>4}/{len(dataloader)}] "
                     f"| KL_w: {kl_weight:.5f} "
                     f"| Recon: {r_loss.item():.4f} "

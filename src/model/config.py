@@ -9,10 +9,18 @@ DIFFUSION_WEIGHTS = os.path.join(BASE_DIR, "..", "..", "weights", "diffusion_bes
 JSON_MAPPING = os.path.join(BASE_DIR, "..", "..", "Data", "smart_tok2block.json")
 OUTPUT_FOLDER = os.path.join(BASE_DIR, "..", "..", "generated_schematics")
 
-# --- Training Hyperparameters ---
-EPOCHS = 20000
-BATCH_SIZE = 256
-LR = 1e-4
+# --- Diffusion Training Hyperparameters ---
+DIFFUSION_EPOCHS = 20000
+DIFFUSION_BATCH_SIZE = 256
+DIFFUSION_LR = 1e-4
+
+# --- VAE Training Hyperparameters ---
+VAE_BATCH_SIZE = 4
+VAE_EPOCHS = 300
+VAE_LEARNING_RATE = 2e-4
+KL_WEIGHT_MAX = 0.0025
+KL_WARMUP_EPOCHS = 10
+START_EPOCH = 0
 
 # --- Diffusion Hyperparameters ---
 TIMESTEPS = 1000

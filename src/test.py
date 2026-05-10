@@ -2,17 +2,20 @@ import os
 import shutil
 from nbt import nbt
 
+import sys
+# --- PATH FIX ---
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, "model"))
+sys.path.extend([SCRIPT_DIR, MODEL_DIR])
+
+import config
+
 # ── Configuration ──────────────────────────────────────────────────────────────
 # The folder where you dumped all your downloaded .schem files
 SOURCE_FOLDER = "Data\processed_builds\processed_builds_final" 
 
 # The folder where the safe files will go
 DESTINATION_FOLDER = "filtered_48x48" 
-
-# The strict dimensions for your BlockGeminai pipeline
-MAX_WIDTH = 48
-MAX_HEIGHT = 48
-MAX_LENGTH = 48
 # ───────────────────────────────────────────────────────────────────────────────
 
 def check_dimensions(file_path):
@@ -28,7 +31,7 @@ def check_dimensions(file_path):
         length = nbt_file.get('Length', nbt_file.get('length')).value
 
         # Check against our 48x48x48 limit
-        is_safe = (width <= MAX_WIDTH and height <= MAX_HEIGHT and length <= MAX_LENGTH)
+        is_safe = (width <= config.MAX_WIDTH and height <= config.MAX_HEIGHT and length <= config.MAX_LENGTH)
 
         return is_safe, (width, height, length)
 
@@ -38,7 +41,7 @@ def check_dimensions(file_path):
 
 def main():
     print(f"🛡️ Starting the .schem Data Bouncer...")
-    print(f"Scanning '{SOURCE_FOLDER}' for builds <= {MAX_WIDTH}x{MAX_HEIGHT}x{MAX_LENGTH}\n")
+    print(f"Scanning '{SOURCE_FOLDER}' for builds <= {config.MAX_WIDTH}x{config.MAX_HEIGHT}x{config.MAX_LENGTH}\n")
 
     os.makedirs(DESTINATION_FOLDER, exist_ok=True)
 

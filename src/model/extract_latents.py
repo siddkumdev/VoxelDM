@@ -10,33 +10,34 @@ from torch.utils.data import DataLoader
 from tqdm import tqdm
 from sentence_transformers import SentenceTransformer
 
+import sys
+# --- PATH FIX ---
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
+SRC_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
+sys.path.extend([SCRIPT_DIR, MODEL_DIR, SRC_DIR])
+
 # Import your existing architecture!
 from dataset.dataset import MinecraftSparseDataset, sparse_collate_fn
 from model.vae_model import Minecraft3DVAE
-
-# ── Configuration ──────────────────────────────────────────────────────────────
-# USE EPOCH 332! We know this is your last stable, good brain.
-WEIGHT_PATH = "weights/vae_best_recon.pth" 
-JSON_MAPPING = "Data/smart_tok2block.json" 
-OUTPUT_FILE = "latent_dataset.pt" # The final extracted brain file
-# ───────────────────────────────────────────────────────────────────────────────
+import config
+from core_utils import load_reverse_mapping
 
 def main():
     print("🚀 Initializing Brain Extraction Protocol...")
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     
-    with open(JSON_MAPPING, "r") as f:
-        num_classes = len(json.load(f))
+    _, num_classes = load_reverse_mapping(config.JSON_MAPPING)
 
     print("1️⃣ Loading VAE Encoder (Epoch 100)...")
     model = Minecraft3DVAE(
         num_classes=num_classes,
-        embed_dim=64,   # Match train.py default
-        latent_dim=1024,  # Match train.py default
-        spatial_shape=(48, 48, 48)
+        embed_dim=config.EMBED_DIM,
+        latent_dim=config.VAE_LATENT_DIM,
+        spatial_shape=config.SPATIAL_SHAPE
     ).to(device)
 
-    checkpoint = torch.load(WEIGHT_PATH, map_location=device, weights_only=True)
+    checkpoint = torch.load(config.VAE_WEIGHTS, map_location=device, weights_only=True)
     model.load_state_dict(checkpoint["model_state"])
     model.eval() # FREEZE THE BRAIN. No training allowed!
 
@@ -90,9 +91,9 @@ def main():
     torch.save({
         "z": final_z,
         "text_emb": final_texts
-    }, OUTPUT_FILE)
+    }, config.DATA_PATH)
 
-    print(f"\n🎉 Extraction Complete! Saved to '{OUTPUT_FILE}'.")
+    print(f"\n🎉 Extraction Complete! Saved to '{config.DATA_PATH}'.")
     print("You are now ready to train the Latent Diffusion Model!")
 
 if __name__ == "__main__":

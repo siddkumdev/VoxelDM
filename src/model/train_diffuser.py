@@ -50,7 +50,7 @@ def main():
     print(f"📊 Scaled Dataset Max: {z_data.max().item():.4f} <--- USE THIS MAX IN GENERATION CLAMP!")
     
     dataset = TensorDataset(z_data, text_data)
-    dataloader = DataLoader(dataset, batch_size=config.BATCH_SIZE, shuffle=True)
+    dataloader = DataLoader(dataset, batch_size=config.DIFFUSION_BATCH_SIZE, shuffle=True)
 
     print("Building the Upgraded 3D DiT-Lite Denoiser...")
     model = LatentDenoiser(
@@ -66,7 +66,7 @@ def main():
     # Using 'default' instead of 'reduce-overhead' can sometimes speed up the initial trace
     model = torch.compile(model) 
 
-    optimizer = torch.optim.AdamW(model.parameters(), lr=config.LR, weight_decay=1e-2)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=config.DIFFUSION_LR, weight_decay=1e-2)
 
     # Grab the schedule logic
     sqrt_alphas_cumprod, sqrt_one_minus_alphas_cumprod, _, _, _ = get_noise_schedule(config.TIMESTEPS, device)
@@ -77,7 +77,7 @@ def main():
     best_loss = float('inf')
 
     print("\n🌪️  Commencing 3D Diffusion Training Loop...")    
-    for epoch in range(config.EPOCHS):
+    for epoch in range(config.DIFFUSION_EPOCHS):
         model.train()
         total_loss = 0
         
