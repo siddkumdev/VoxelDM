@@ -21,7 +21,7 @@ sys.path.extend([SCRIPT_DIR, MODEL_DIR, SRC_DIR])
 from dataset.dataset import MinecraftSparseDataset, sparse_collate_fn
 from model.vae_model import Minecraft3DVAE
 import config
-from core_utils import load_reverse_mapping
+from utils.core_utils import load_reverse_mapping
 
 def main():
     print("🚀 Initializing Brain Extraction Protocol...")

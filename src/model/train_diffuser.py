@@ -18,7 +18,7 @@ sys.path.extend([SCRIPT_DIR, MODEL_DIR, SRC_DIR])
 
 from model.diffusion_model import LatentDenoiser
 import config
-from diffusion_math import get_noise_schedule, extract
+from utils.diffusion_math import get_noise_schedule, extract
 
 def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
