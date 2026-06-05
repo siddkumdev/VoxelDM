@@ -75,9 +75,9 @@ def main():
     
     print("Loading Sparse Dataset…")
     dataset = MinecraftSparseDataset(
-        csv_file="clean_prompts2.csv",
+        csv_file="clean_prompts3.csv",
         h5_dir="Data/processed_builds/filtered_h5_48",
-        air_id=18, 
+        air_id=18,
     )
 
     if DEBUG_MODE:

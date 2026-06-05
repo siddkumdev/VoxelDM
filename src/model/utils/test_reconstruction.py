@@ -15,7 +15,7 @@ from model.vae_model import Minecraft3DVAE
 from generate_diffusion import array_to_litematic, load_reverse_mapping
 
 # --- Config ---
-WEIGHT_PATH = "weights/vae_best_recon.pth" # USING EPOCH 243 (The Goldilocks VAE)
+WEIGHT_PATH = "weights/best_vae.pth"  # epoch 746, recon_loss=0.0007
 JSON_MAPPING = "Data/smart_tok2block.json"
 OUTPUT_FOLDER = "generated_schematics"
 
@@ -35,9 +35,9 @@ def main():
     
     print("Loading Sparse Dataset...")
     dataset = MinecraftSparseDataset(
-        csv_file="clean_prompts2.csv", 
-        h5_dir="Data/processed_builds/filtered_h5_48", 
-        air_id=18, 
+        csv_file="clean_prompts3.csv",
+        h5_dir="Data/processed_builds/filtered_h5_48",
+        air_id=18,
     )
 
     # --- THE SEARCH ENGINE ---

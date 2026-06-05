@@ -16,124 +16,139 @@ class SinusoidalPositionEmbeddings(nn.Module):
         embeddings = torch.cat((embeddings.sin(), embeddings.cos()), dim=-1)
         return embeddings
 
-class AdaLN3DBlock(nn.Module):
-    """
-    Upgraded 3D Adaptive Layer Norm Block.
-    Now uses Conv3D to preserve physical spatial awareness (up, down, left, right).
-    """
-    def __init__(self, hidden_dim, cond_dim):
+def modulate(x, shift, scale):
+    """Applies AdaLN modulation to the transformer features."""
+    return x * (1 + scale.unsqueeze(1)) + shift.unsqueeze(1)
+
+class DiTBlock(nn.Module):
+    """A single Diffusion Transformer block with AdaLN conditioning."""
+    def __init__(self, hidden_dim, heads, cond_dim):
         super().__init__()
-        # GroupNorm is the standard for 3D data. LayerNorm struggles with D, H, W axes.
-        self.norm = nn.GroupNorm(num_groups=32, num_channels=hidden_dim, affine=False)
+        self.norm1 = nn.LayerNorm(hidden_dim, elementwise_affine=False)
+        # batch_first=True is crucial for (Batch, Seq_Len, Dim) format
+        self.attn = nn.MultiheadAttention(embed_dim=hidden_dim, num_heads=heads, batch_first=True)
+        self.norm2 = nn.LayerNorm(hidden_dim, elementwise_affine=False)
         
-        # 3D Convolutions replace Linear layers!
-        self.conv1 = nn.Conv3d(hidden_dim, hidden_dim, kernel_size=3, padding=1)
-        self.act = nn.GELU()
-        self.conv2 = nn.Conv3d(hidden_dim, hidden_dim, kernel_size=3, padding=1)
+        self.mlp = nn.Sequential(
+            nn.Linear(hidden_dim, hidden_dim * 4),
+            nn.GELU(),
+            nn.Linear(hidden_dim * 4, hidden_dim)
+        )
         
-        self.ada_proj = nn.Sequential(
+        # Predicts 6 modulation parameters (shift, scale, and gate for both Attention and MLP)
+        self.adaLN_modulation = nn.Sequential(
             nn.SiLU(),
-            nn.Linear(cond_dim, hidden_dim * 2)
+            nn.Linear(cond_dim, 6 * hidden_dim, bias=True)
         )
 
-    def forward(self, x, cond):
-        # 1. Get Scale and Shift from Text/Time
-        scale, shift = self.ada_proj(cond).chunk(2, dim=-1)
+    def forward(self, x, c):
+        # c is the conditioning vector (Time + Text)
+        shift_msa, scale_msa, gate_msa, shift_mlp, scale_mlp, gate_mlp = self.adaLN_modulation(c).chunk(6, dim=1)
         
-        # 2. BROADCASTING MAGIC:
-        # scale and shift are 1D lists. We must add dummy spatial dimensions 
-        # so they can wrap around the 3D feature grid. (Batch, Channels, Depth, Height, Width)
-        scale = scale.view(scale.size(0), scale.size(1), 1, 1, 1)
-        shift = shift.view(shift.size(0), shift.size(1), 1, 1, 1)
+        # Self-Attention Branch
+        x_mod = modulate(self.norm1(x), shift_msa, scale_msa)
+        attn_out, _ = self.attn(x_mod, x_mod, x_mod, need_weights=False)
+        x = x + gate_msa.unsqueeze(1) * attn_out
         
-        # 3. Apply Adaptive Norm
-        x_warped = self.norm(x) * (1 + scale) + shift
+        # Feed-Forward MLP Branch
+        x_mod = modulate(self.norm2(x), shift_mlp, scale_mlp)
+        mlp_out = self.mlp(x_mod)
+        x = x + gate_mlp.unsqueeze(1) * mlp_out
         
-        # 4. Spatially-aware feed-forward network
-        h = self.conv1(x_warped)
-        h = self.act(h)
-        h = self.conv2(h)
-        
-        # 5. Residual connection
-        return x + h
+        return x
 
-class LatentDenoiser(nn.Module):
-    def __init__(self, latent_dim=1024, text_dim=384, time_dim=256, hidden_dim=1024, num_blocks=6):
-        # Note: I reduced default hidden_dim to 1024. 3D Convolutions are memory-heavy. 
-        # If your 5070 Ti OOMs, drop this to 512.
+class MinecraftLatentDiT(nn.Module):
+    """The main Diffusion Transformer network for flattened latents."""
+    def __init__(
+        self, 
+        latent_dim=1024,     # Matches your VAE bottleneck
+        seq_len=32,          # We chop the 1024 vector into 32 tokens...
+        text_dim=384,        # ...where each token has 32 features (32x32=1024)
+        time_dim=256, 
+        hidden_dim=512,      # Transformer embedding size
+        depth=8,             # Number of Transformer blocks
+        heads=8              # Attention heads
+    ):
         super().__init__()
+        self.latent_dim = latent_dim
+        self.seq_len = seq_len
+        self.token_dim = latent_dim // seq_len  # 1024 / 32 = 32
         
-        # 1. Time Embedding
+        # --- 1. Conditioning Pipeline ---
         self.time_mlp = nn.Sequential(
             SinusoidalPositionEmbeddings(time_dim),
             nn.Linear(time_dim, time_dim * 2),
             nn.GELU(),
             nn.Linear(time_dim * 2, time_dim)
         )
-        
-        # 2. Text Embedding
         self.text_proj = nn.Sequential(
             nn.Linear(text_dim, time_dim),
             nn.GELU()
         )
+        cond_dim = time_dim * 2
         
-        # 3. Input Projection (Now a 3D Convolution!)
-        # We assume the 1024 vector reshapes into 16 channels * (4x4x4 grid)
-        self.input_proj = nn.Conv3d(16, hidden_dim, kernel_size=3, padding=1)
+        # --- 2. Input Tokenization ---
+        # Projects the raw 32-dim token up to the 512-dim transformer space
+        self.x_embedder = nn.Linear(self.token_dim, hidden_dim)
+        # Learnable positional embeddings to remember token order
+        self.pos_embed = nn.Parameter(torch.zeros(1, seq_len, hidden_dim))
         
-        # 4. The Brain (Stack of AdaLN 3D Blocks)
-        cond_dim = time_dim * 2 
+        # --- 3. The Brains (Transformer Blocks) ---
         self.blocks = nn.ModuleList([
-            AdaLN3DBlock(hidden_dim, cond_dim) for _ in range(num_blocks)
+            DiTBlock(hidden_dim, heads, cond_dim) for _ in range(depth)
         ])
         
-        # 5. Final Output Layer
-        self.final_norm = nn.GroupNorm(num_groups=32, num_channels=hidden_dim, affine=False)
-        self.final_ada = nn.Sequential(
+        # --- 4. Final Output Projection ---
+        self.final_norm = nn.LayerNorm(hidden_dim, elementwise_affine=False)
+        self.final_modulation = nn.Sequential(
             nn.SiLU(),
-            nn.Linear(cond_dim, hidden_dim * 2)
+            nn.Linear(cond_dim, 2 * hidden_dim, bias=True)
         )
+        # Compresses the 512-dim features back down to 32-dim for output
+        self.output_proj = nn.Linear(hidden_dim, self.token_dim)
         
-        # Maps the heavy hidden_dim back down to our 16-channel mini-grid
-        self.output_proj = nn.Conv3d(hidden_dim, 16, kernel_size=3, padding=1)
+        self._init_weights()
 
-        # Initialize output weights to zero
+    def _init_weights(self):
+        # Initializing weights: Crucial for stable diffusion training
+        nn.init.normal_(self.pos_embed, std=0.02)
+        # Zero-initialize the final projection so the model starts out as an identity function
         nn.init.zeros_(self.output_proj.weight)
         nn.init.zeros_(self.output_proj.bias)
 
-    def forward(self, x, time, text_emb):
-        batch_size = x.size(0)
+    def forward(self, x_1d_noisy, time, text_emb):
+        """
+        x_1d_noisy: [Batch, 1024]
+        time:       [Batch]
+        text_emb:   [Batch, 384]
+        """
+        batch_size = x_1d_noisy.size(0)
         
-        # 1. Create the Conditioning Vector (Time + Text)
+        # --- A. Process Conditioning ---
         t_emb = self.time_mlp(time)
         txt_emb = self.text_proj(text_emb)
-        cond = torch.cat([t_emb, txt_emb], dim=-1) 
+        c = torch.cat([t_emb, txt_emb], dim=-1) # [Batch, 512]
         
-        # ---------------------------------------------------------
-        # THE INTERNAL RESHAPE (The Spatial Blindness Fix)
-        # 1024 / (4 * 4 * 4) = 16 channels
-        h = x.view(batch_size, 16, 4, 4, 4)
-        # ---------------------------------------------------------
+        # --- B. Tokenize the 1D Latent ---
+        # Reshape [Batch, 1024] -> [Batch, 32, 32]
+        x_seq = x_1d_noisy.view(batch_size, self.seq_len, self.token_dim)
         
-        # Push into hidden 3D space
-        h = self.input_proj(h)
+        # Embed and add positional information -> [Batch, 32, 512]
+        x = self.x_embedder(x_seq) + self.pos_embed
         
-        # Pass through all 3D AdaLN blocks
+        # --- C. DiT Blocks ---
         for block in self.blocks:
-            h = block(h, cond)
+            x = block(x, c)
             
-        # Final Norm and Output Projection
-        scale, shift = self.final_ada(cond).chunk(2, dim=-1)
-        scale = scale.view(batch_size, -1, 1, 1, 1)
-        shift = shift.view(batch_size, -1, 1, 1, 1)
+        # --- D. Final Modulation and Projection ---
+        shift, scale = self.final_modulation(c).chunk(2, dim=1)
+        x = modulate(self.final_norm(x), shift, scale)
         
-        h = self.final_norm(h) * (1 + scale) + shift
-        predicted_noise_3d = self.output_proj(h)
+        # Project back -> [Batch, 32, 32]
+        x = self.output_proj(x) 
         
-        # ---------------------------------------------------------
-        # RE-FLATTEN
-        # Compress the 3D grid back into the flat 1024 list for the VAE
-        predicted_noise_flat = predicted_noise_3d.view(batch_size, 1024)
-        # ---------------------------------------------------------
+        # --- E. De-tokenize back to 1D Latent ---
+        # Reshape [Batch, 32, 32] -> [Batch, 1024]
+        predicted_noise_1d = x.view(batch_size, self.latent_dim)
         
-        return predicted_noise_flat
+        return predicted_noise_1d

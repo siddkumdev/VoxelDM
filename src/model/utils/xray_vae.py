@@ -50,9 +50,9 @@ def main():
 
     print("Loading Real Dataset...")
     dataset = MinecraftSparseDataset(
-        csv_file="minecraft_filename_labels_final.csv",
-        h5_dir="Data/processed_builds/processed_builds_final",
-        air_id=18, 
+        csv_file="clean_prompts3.csv",
+        h5_dir="Data/processed_builds/filtered_h5_48",
+        air_id=18,
     )
 
     if DEBUG_MODE:
